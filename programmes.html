@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Programmes - SimplonCode</title>
+    <meta
+      name="description"
+      content="Découvrez nos programmes de formation en développement web"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+  </head>
+  <body>
+    <!-- Navigation  -->
+    <nav class="navbar">
+      <div class="nav-container">
+        <a href="index.html" class="nav-logo">
+          <img src="./img/simlogo.png" alt="SimplonCode" class="logo-img" />
+        </a>
+
+        <!-- Desktop Menu  -->
+        <div class="nav-menu">
+          <a href="index.html" class="nav-link">Accueil</a>
+          <a href="programmes.html" class="nav-link active">Programmes</a>
+          <a href="contact.html" class="nav-link">Contact</a>
+        </div>
+      </div>
+    </nav>
+
+    <main class="programmes-page">
+      <div class="container">
+        <div class="programmes-header">
+          <h1 class="page-title">Nos Programmes de Formation</h1>
+          <p class="page-description">
+            Découvrez nos formations spécialisées dans le développement web et
+            les technologies numériques. Chaque programme est conçu pour vous
+            donner les compétences pratiques recherchées par les entreprises.
+          </p>
+        </div>
+
+        <!-- Add Program Button  -->
+        <div class="add-program-section">
+          <button id="toggleFormBtn" class="btn btn-primary">+
+          </button>
+        </div>
+
+        <!-- Add Program Form  -->
+        <div
+          id="programForm"
+          class="program-form-container"
+          style="display: none"
+        >
+          <div class="program-form" autocomplete="off">
+            <h2 class="form-title">Ajouter un nouveau programme</h2>
+            <form id="addProgramForm" autocomplete="off">
+              <div class="form-group">
+                <label for="titre">Titre du programme *</label>
+                <input type="text" id="titre" name="titre" required />
+              </div>
+
+              <div class="form-group">
+                <label for="description">Description *</label>
+                <textarea
+                  id="description"
+                  name="description"
+                  required
+                  rows="4"
+                ></textarea>
+              </div>
+
+              <div class="form-group">
+                <label for="duree">Durée *</label>
+                <input
+                  type="text"
+                  id="duree"
+                  name="duree"
+                  required
+                  placeholder="ex: 6 mois, 24 semaines..."
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="competences"
+                  >Compétences (séparées par des virgules) *</label
+                >
+                <input
+                  type="text"
+                  id="competences"
+                  name="competences"
+                  required
+                  placeholder="ex: HTML, CSS, JavaScript, React..."
+                />
+              </div>
+
+              <button type="submit" class="btn btn-success btn-full">
+                Ajouter le programme
+              </button>
+            </form>
+          </div>
+        </div>
+       
+<div id="programsGrid" class="programs-grid"></div>
+
+
+        
+      
+      </div>
+    </main> 
+
+    <!-- Footer  -->
+      <footer class="footer">
+  <div class="container footer-content">
+    
+    <!-- Left side: Logo + paragraph -->
+    <div class="footer-left">
+      <img src="./img/simlogo.png" alt="Logo" class="footer-logo">
+      <p>
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut elit tellus, 
+        luctus nec ullamcorper mattis, pulvinar dapibus leo.
+      </p>
+    </div>
+
+    <!-- Right side: Contact Info -->
+    <div class="footer-right">
+      <h4>Contact Info</h4>
+      <p>Email: contact@example.com</p>
+      <p>Adresse: 123 Rue Exemple, Casablanca</p>
+      <p>Tél: +212 6 12 34 56 78</p>
+    </div>
+
+  </div>
+</footer>
+
+  <script>
+document.addEventListener("DOMContentLoaded", function () {
+  const toggleFormBtn = document.getElementById("toggleFormBtn");
+  const programFormContainer = document.getElementById("programForm");
+  const addProgramForm = document.getElementById("addProgramForm");
+  const programsGrid = document.getElementById("programsGrid");
+
+  // Fonction pour afficher les programmes
+  function afficherProgrammes(programmes) {
+    programsGrid.innerHTML = ""; // Vider avant affichage
+    if (programmes.length === 0) {
+      programsGrid.innerHTML = "<p>Aucun programme disponible.</p>";
+      return;
+    }
+
+    programmes.forEach(program => {
+      const card = document.createElement("div");
+      card.classList.add("program-card");
+      card.innerHTML = `
+        <h3>${program.titre}</h3>
+        <p><strong>Durée :</strong> ${program.duree}</p>
+        <p>${program.description}</p>
+        <p><strong>Compétences :</strong> ${program.competences.join(", ")}</p>
+      `;
+      programsGrid.appendChild(card);
+    });
+  }
+
+  // Récupération des programmes au chargement
+  function chargerProgrammes() {
+    axios.get("http://localhost:4000/programmes")
+      .then(response => {
+        console.log("Programmes récupérés :", response.data);
+        afficherProgrammes(response.data);
+      })
+      .catch(error => {
+        console.error("Erreur lors du GET :", error);
+      });
+  }
+
+  chargerProgrammes();
+
+  // Toggle affichage formulaire
+  toggleFormBtn.addEventListener("click", () => {
+    programFormContainer.style.display =
+      programFormContainer.style.display === "none" ? "block" : "none";
+  });
+
+  // Envoi formulaire avec POST
+  addProgramForm.addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    const newProgram = {
+      titre: document.getElementById("titre").value,
+      description: document.getElementById("description").value,
+      duree: document.getElementById("duree").value,
+      competences: document.getElementById("competences").value.split(",").map(c => c.trim()),
+    };
+
+    axios.post("http://localhost:4000/programmes", newProgram)
+    .then(response => {
+      console.log("Programme ajouté :", response.data);
+      alert("Programme ajouté avec succès !");
+
+      // Vider le formulaire
+      addProgramForm.reset();
+
+      document.getElementById("titre").value = "";
+      document.getElementById("description").value = "";
+      document.getElementById("duree").value = "";
+      document.getElementById("competences").value = "";
+
+      programFormContainer.style.display = "none";
+
+      chargerProgrammes();
+    })
+    .catch(error => {
+      console.error("Erreur lors du POST :", error);
+    });
+  });
+});
+</script>
+
+
+    
+  </body>
+</html>

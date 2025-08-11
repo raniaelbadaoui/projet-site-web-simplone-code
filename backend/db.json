@@ -1,0 +1,40 @@
+{
+  "programmes": [
+    {
+      "id": "5c16",
+      "titre": "fg",
+      "description": "fhgfh\n",
+      "duree": "kghj",
+      "competences": [
+        "kjhkj"
+      ]
+    },
+    {
+      "id": "8ccd",
+      "titre": "ss",
+      "description": "sss",
+      "duree": "sss",
+      "competences": [
+        "htjyfjufjfgh"
+      ]
+    },
+    {
+      "id": "be17",
+      "titre": "ss",
+      "description": "sss",
+      "duree": "sss",
+      "competences": [
+        "htjyfjufjfgh"
+      ]
+    },
+    {
+      "id": "0b50",
+      "titre": "jjjjj",
+      "description": "hhhhh",
+      "duree": "2mois",
+      "competences": [
+        "css"
+      ]
+    }
+  ]
+}
